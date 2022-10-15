@@ -9,3 +9,7 @@ Official docs of the TypeScript compiler:
 
 * [Using the Compiler API](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API)
 * [TypeScript Compiler Notes](https://github.com/microsoft/TypeScript-Compiler-Notes)
+
+Others:
+
+* [TypeScript Compiler Internals](https://basarat.gitbook.io/typescript/overview)
