@@ -1,6 +1,4 @@
-# Resources
-
-Formal grammar
+Formal grammar:
 
 * [The ancient archived TypeScript 1.8 language spec](https://github.com/microsoft/TypeScript/blob/v4.8.4/doc/spec-ARCHIVED.md)  
   Pretty outdated, but this was my start to attempt to write a `.d.ts` parser.
