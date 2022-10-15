@@ -105,6 +105,7 @@ export function getSession(providerId: string, scopes: readonly string[], option
 
 - Functions to read/write properties?
 - For properties with _callable_ type: functions
+- Need to watch out: Methods can be nullable! `methodName?(<params>)`
 
 ```typescript
 export interface Event<T> {
