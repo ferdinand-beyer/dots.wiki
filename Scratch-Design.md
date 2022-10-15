@@ -68,3 +68,157 @@ for Clojure and the API directly for ClojureScript.
   to obtain polished information about symbols
 * Create a Clojure representation of the artifacts to create for this symbol
 * Emit ClojureScript namespaces and vars from the internal representation
+
+## What to generate
+
+We create ClojureScript files representing namespaces and containing vars
+that correspond to TypeScript modules/namespaces and symbols.
+
+### Variable
+
+Getter, setter
+
+```typescript
+export const version: string;
+```
+
+```clojure
+(defn version [] vscode/version)
+```
+
+### Function
+
+- Just a `def` with metadata?
+
+```typescript
+export function getSession(providerId: string, scopes: readonly string[], options: AuthenticationGetSessionOptions & { createIfNone: true }): Thenable<AuthenticationSession>;
+```
+
+```clojure
+(def get-session
+  "Get an authentication session matching ..."
+  {:arglists ([provider-id scopes options])}
+  (.-getSession vscode/authentication))
+```
+
+### Interface
+
+- Functions to read/write properties?
+- For properties with _callable_ type: functions
+
+```typescript
+export interface Event<T> {
+    (listener: (e: T) => any, thisArgs?: any, disposables?: Disposable[]): Disposable;
+}
+
+export interface FileSystemWatcher extends Disposable {
+    // ...
+    readonly ignoreChangeEvents: boolean;
+    // ...
+    readonly onDidChange: Event<Uri>;
+    // ...
+}
+```
+
+```clojure
+(ns file-system-watcher)
+
+(defn ignore-change-events? ^boolean [^js file-system-watcher]
+  (.-ignoreChangeEvents file-system-watcher))
+
+(defn on-did-change
+  (^js [^js file-system-watcher listener]
+   (.onDidChange file-system-watcher listener))
+  (^js [^js file-system-watcher listener this-args]
+   (.onDidChange file-system-watcher listener this-args))
+  (^js [^js file-system-watcher listener this-args disposables]
+   (.onDidChange file-system-watcher listener this-args disposables)))
+```
+
+- Constructor
+
+```typescript
+export interface Command {
+    title: string;
+    command: string;
+    tooltip?: string;
+    arguments?: any[];
+}
+```
+
+```clojure
+(defn ->Command
+  ([title command]
+   #js {:title title, :command command})
+  ([title command tooltip]
+   #js {,,,})
+  ([title command tooltip arguments]
+   #js {,,,}))
+
+(defn map->Command [{:keys [title command ?tooltip ?arguments]}]
+  (let [ret #js {:title title, :command command}]
+    (when (some? ?tooltip) (set! (.-tooltip ret) ?tooltip)
+    (when (some? ?arguments) (set! (.-arguments ret) ?arguments))))
+    ret)
+```
+
+### Class
+
+Like interface, but with class constructor.
+
+```typescript
+export class Position {
+    readonly line: number;
+    readonly character: number;
+
+    constructor(line: number, character: number);
+}
+```
+
+```clojure
+(defn line [^js position]
+  (.-line position))
+
+(defn ->Position [line character]
+  (vscode/Position. line character))
+```
+
+### Type Alias
+
+Create constructors.
+
+```typescript
+export type GlobPattern = string | RelativePattern;
+```
+
+```typescript
+(def ->GlobPattern
+  [string-or-relative-pattern]
+  identity)
+```
+
+For object types (`type Foo = {...}`), create the same stuff as for interfaces.
+
+### Enum
+
+```typescript
+export enum TextEditorSelectionChangeKind {
+    Keyboard = 1,
+    Mouse = 2,
+    Command = 3
+}
+```
+
+```clojure
+(def text-editor-selection-change-kind-keyboard 1)
+(def text-editor-selection-change-kind-mouse 2)
+(def text-editor-selection-change-kind-command 3)
+```
+
+### Namespace
+
+Merge into current or create separate.
+
+### Import Alias
+
+Treat re-exported stuff as if it was defined here.
