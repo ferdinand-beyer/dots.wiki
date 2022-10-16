@@ -1,4 +1,4 @@
-### Problem Statement
+## Problem Statement
 
 ClojureScript programs often need to consume JavaScript APIs,
 e.g. Node's APIs when writing Node scripts or libraries
@@ -223,3 +223,8 @@ Merge into current or create separate.
 ### Import Alias
 
 Treat re-exported stuff as if it was defined here.
+
+## Emitting
+
+* Produce `rewrite-clj` nodes
+* Run `cljfmt.core/reformat-form` on the file AST to apply idiomatic formatting
