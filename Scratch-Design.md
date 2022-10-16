@@ -74,6 +74,8 @@ for Clojure and the API directly for ClojureScript.
 We create ClojureScript files representing namespaces and containing vars
 that correspond to TypeScript modules/namespaces and symbols.
 
+Option to _follow types_.
+
 ### Variable
 
 Getter, setter
@@ -184,22 +186,6 @@ export class Position {
   (vscode/Position. line character))
 ```
 
-### Type Alias
-
-Create constructors.
-
-```typescript
-export type GlobPattern = string | RelativePattern;
-```
-
-```typescript
-(def ->GlobPattern
-  [string-or-relative-pattern]
-  identity)
-```
-
-For object types (`type Foo = {...}`), create the same stuff as for interfaces.
-
 ### Enum
 
 ```typescript
@@ -216,13 +202,29 @@ export enum TextEditorSelectionChangeKind {
 (def text-editor-selection-change-kind-command 3)
 ```
 
-### Namespace
+### Namespace (Module)
 
-Merge into current or create separate.
+Merge into current or create separate namespace.
 
-### Import Alias
+### Type Alias
 
-Treat re-exported stuff as if it was defined here.
+Create constructors.
+
+```typescript
+export type GlobPattern = string | RelativePattern;
+```
+
+```typescript
+(def ->GlobPattern
+  [string-or-relative-pattern]
+  identity)
+```
+
+For object types (`type Foo = {...}`), create the same stuff as for interfaces.
+
+### Alias
+
+Just create a `(def alias referenced)`? Or generate whatever we would if the target would be defined inline?
 
 ## Emitting
 
